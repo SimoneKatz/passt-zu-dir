@@ -446,7 +446,6 @@ function szene(weiterZu){
 }
 function weiter(){
   verlauf.push(idx);
-  if(FRAGEN[idx].k==='ort'){ const n=idx+1; szene(()=>frage(n)); return; }
   if(idx<FRAGEN.length-1) frage(idx+1);
   else { schluss(); zeige('formular'); }
 }
