@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Welche Website passt zu dir?</title>
+<title>Sichtbarkeits-Check · Simone Katz Webdesign</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Style+Script&family=Young+Serif&display=swap" rel="stylesheet">
@@ -49,6 +49,15 @@ body[data-ic="3"] .kachel::before{counter-increment:k;content:counter(k,upper-al
 #kacheln.zwei .kachel b{font-size:14.5px}#kacheln.zwei .kachel small{font-size:12px}
 #kacheln.zwei .kachel .haken{position:absolute;top:10px;right:10px}
 #kacheln.zwei .kachel:last-child:nth-child(odd){grid-column:span 2}
+#start .unter{font-family:'Young Serif',Georgia,serif;font-size:min(clamp(24px,5.6vw,38px),4.4vh);line-height:1.15;margin:0 auto 22px;max-width:560px}
+#start .unter .script{font-size:1.3em}
+.bk.lang{align-items:flex-start}
+.kacheln.eins{grid-template-columns:1fr!important}
+.kachel.mit-detail{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;box-shadow:none!important;transform:none!important}
+.detail-box{margin-top:-12px!important;background:var(--rosa);border:2px solid var(--dark);border-top:1.5px dashed rgba(26,26,46,.35);border-radius:0 0 var(--r) var(--r);padding:12px 16px 16px;box-shadow:3px 3px 0 var(--dark)}
+.detail-box input{box-shadow:none!important;border-width:1.5px!important}
+.trenner{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--leise);margin:6px 0}
+.trenner::before,.trenner::after{content:"";flex:1;height:1.5px;background:#e4d6dd}
 .detail-label{display:block;font-weight:800;font-size:14px;margin-bottom:6px;color:var(--dark)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;transition:background .3s,color .3s}
@@ -75,9 +84,19 @@ button{font-family:inherit}
 body.auf-start{background:var(--start-bg);color:var(--start-fg)}
 #start{text-align:center;padding-top:6vh}
 .kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:var(--r);background:var(--start-akz);color:var(--dark);margin-bottom:22px}
-#start h1{font-size:clamp(42px,10vw,88px);margin-bottom:22px}
+#start h1{font-size:min(clamp(42px,10vw,88px),7.5vh);margin-bottom:22px}
 #start .foto-start{width:140px;height:140px}
-@media(min-width:900px){#start{padding-top:2vh} #start h1{margin:0 -90px 20px} #start .lead{margin-bottom:24px} #start .klein{margin-top:8px}}
+@media(min-width:600px){#start .foto-start{width:min(140px,15vh);height:min(140px,15vh)}}
+@media(min-width:900px){#start{padding-top:2vh} #start .klein{margin-top:8px}}
+@media(min-width:700px){#start h1{font-size:min(128px,12.6vh);line-height:.95;margin:0 -120px 14px} #start .unter{font-size:min(24px,2.9vh);margin-bottom:16px} #start .foto-start{width:min(150px,16vh);height:min(150px,16vh);margin-bottom:12px} #start .lead{margin-bottom:18px}}
+@media(min-width:700px) and (max-height:680px){#start{padding-top:0} #start h1{font-size:10.5vh} #start .foto-start{width:13vh;height:13vh} #start .lead{margin-bottom:12px}}
+.zwei-wege{display:grid;width:fit-content;grid-template-columns:auto 1fr;gap:8px 9px;align-items:start;text-align:left;margin:0 auto 24px;font-size:clamp(13px,3.4vw,16px);line-height:1.3}
+.weg-z{display:contents}
+.weg-w{font-weight:700}
+.weg-i{width:1.4em;height:1.4em;margin-top:-.05em;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1em;line-height:1}
+.weg-i.ja{color:#1E9E4A}.weg-i.nein{color:#E0201B}
+.weg-t{font-weight:500}
+@media(min-width:700px) and (max-height:680px){.zwei-wege{margin-bottom:12px;gap:5px 9px}}
 .lead{font-size:clamp(16px,4vw,19px);line-height:1.55;max-width:520px;margin:0 auto 30px}
 .foto-start{width:108px;height:108px;border-radius:50%;object-fit:cover;border:4px solid var(--start-akz);margin-bottom:18px}
 .klein{font-size:13px;opacity:.75;margin-top:16px}
@@ -187,7 +206,7 @@ body.auf-start .vertrauen{background:rgba(255,255,255,.12);color:inherit;border-
   <div class="lp" role="dialog" aria-label="Weiter am Handy">
     <button class="zu" id="lpZu" aria-label="Schließen">×</button>
     <h3>Weiter am Handy</h3>
-    <p>Scanne den Code mit deiner Handykamera. WhatsApp öffnet sich mit deinem fertigen Steckbrief.</p>
+    <p>Scanne den Code mit deiner Handykamera. WhatsApp öffnet sich mit deiner fertigen Anfrage.</p>
     <div class="qr" id="lpQr"></div>
     <p class="oder">oder am Laptop</p>
     <a class="btn" id="lpWeb" href="#" target="_blank" rel="noopener">Per WhatsApp Web</a>
@@ -204,10 +223,14 @@ body.auf-start .vertrauen{background:rgba(255,255,255,.12);color:inherit;border-
   <section class="screen active" id="start">
     <div class="wrap">
       <img class="foto-start" src="simone.jpg" alt="Simone Katz mit limegrüner Brille">
-      <div><span class="kicker">6 Fragen · 1 Minute</span></div>
-      <h1>Welche Website passt zu <span class="script">dir</span>?</h1>
-      <p class="lead">Am Ende wartet dein Website-Steckbrief, mit meinen ersten Ideen für dich.</p>
-      <button class="btn" id="los">Los geht's →</button>
+      <div><span class="kicker">Kostenfrei · 6 Fragen · 1 Minute</span></div>
+      <h1>Sichtbarkeits-<br>Check</h1>
+      <p class="unter">Finden dich deine <span class="script">Wunschkundinnen</span>?</p>
+      <div class="zwei-wege">
+        <div class="weg-z"><span class="weg-i ja" aria-hidden="true">✓</span><span class="weg-t">Wie sichtbar bist du?</span></div>
+        <div class="weg-z"><span class="weg-i ja" aria-hidden="true">✓</span><span class="weg-t">Wie viel Potenzial steckt in deiner Region?</span></div>
+      </div>
+      <button class="btn" id="los">Zeig mir, wo ich stehe →</button>
       <p class="klein">Ohne Anmeldung.</p>
     </div>
   </section>
@@ -221,35 +244,28 @@ body.auf-start .vertrauen{background:rgba(255,255,255,.12);color:inherit;border-
       <p class="hinweis" id="frageHinweis"></p>
       <div class="kacheln" id="kacheln"></div>
       <div class="eigen-zeile" id="eigenZeile" hidden><input id="eigenWort" placeholder="z. B. verspielt, klar, mystisch" maxlength="40"></div>
+      <div class="eigen-zeile" id="feldZeile" hidden><input id="feldWort" maxlength="60"></div>
       <div class="weiter-zeile" id="weiterZeile" hidden><button class="btn" id="weiter" disabled>Weiter →</button></div>
-    </div>
-  </section>
-
-  <!-- LADEN -->
-  <section class="screen" id="laden">
-    <div class="wrap">
-      <div class="kreis" aria-hidden="true"></div>
-      <h2>Dein Website-Steckbrief wird erstellt …</h2>
-      <p>Einen kleinen Moment.</p>
     </div>
   </section>
 
   <!-- STECKBRIEF + FORMULAR -->
   <section class="screen" id="formular">
     <div class="wrap">
-      <div class="blase-zeile"><img src="simone.jpg" alt=""><div class="blase">Schön, dass du dabei warst! Das hier hab ich über dich erfahren.</div></div>
-      <div class="steckbrief" id="steckbrief"></div>
-      <div class="bekommst"><b>Das bekommst du</b>
-        <div class="bk"><span>✓</span>meine ersten Ideen für deine Website, persönlich von mir</div>
-        <div class="bk"><span>✓</span>kostenlos und ohne Verpflichtung</div>
-        <div class="bk"><span>✓</span>ganz einfach per WhatsApp</div>
+      <div class="blase-zeile"><img src="simone.jpg" alt=""><div class="blase">Danke dir! Jetzt bin ich dran.</div></div>
+      <h2 class="frage">Ich erstelle deinen individuellen Sichtbarkeits-<span class="script">Check</span>.</h2>
+      <p class="hinweis">Klick unten, um ihn anzufordern.</p>
+      <div class="bekommst"><b>Das bekommst du von mir</b>
+        <div class="bk" id="bkSchrauben"><span>✓</span><div>Deine 3 wichtigsten Stellschrauben für Google, Website und Instagram</div></div>
+        <div class="bk" id="bkGoogle"><span>✓</span><div>Was dein Google-Eintrag in deiner Region zeigt und was dort noch fehlt</div></div>
+        <div class="bk" id="bkWebsite"><span>✓</span><div>Wie deine Website auf den ersten Blick auf neue Kundinnen wirkt</div></div>
+        <div class="bk"><span>✓</span><div>Wo du gerade Sichtbarkeit verschenkst</div></div>
+        <div class="bk"><span>✓</span><div>Kostenfrei, als Bild direkt auf dein Handy</div></div>
       </div>
-      <h2 class="frage">Und wer bist <span class="script">du</span>?</h2>
-      <p class="hinweis">Dein Vorname, und dein Steckbrief geht per WhatsApp an mich.</p>
       <form id="form" novalidate>
         <div class="feld"><label for="fName">Dein Vorname</label><input id="fName" autocomplete="given-name" required></div>
-        <div class="feld"><label for="fLink">Instagram oder Website <small>(freiwillig)</small></label><input id="fLink" placeholder="@deinname oder deine-seite.de"></div>
-        <button class="btn" id="senden" type="submit" disabled>Steckbrief an Simone schicken →</button>
+        <div class="feld"><label for="fLink">Dein Instagram <small>(freiwillig)</small></label><input id="fLink" placeholder="@deinname"></div>
+        <button class="btn" id="senden" type="submit" disabled>Sichtbarkeits-Check anfordern →</button>
         <p class="datenschutz">Deine Angaben landen nur in deiner WhatsApp-Nachricht an mich. Diese Seite speichert nichts.</p>
       </form>
     </div>
@@ -261,7 +277,7 @@ body.auf-start .vertrauen{background:rgba(255,255,255,.12);color:inherit;border-
       <img class="foto-start" src="simone.jpg" alt="Simone Katz">
       <h2>Fast geschafft, <span class="script" id="dankeName">du</span>!</h2>
       <p class="lead"><b>Deine Nachricht steht schon in WhatsApp.<br>Drück dort nur noch auf Senden.</b></p>
-      <p class="lead danke-text">Freu mich sehr, dich und dein Herzensbusiness kennenzulernen! Deinen Steckbrief schau ich mir in Ruhe an und schreib dir dann persönlich zurück.</p>
+      <p class="lead danke-text">Freu mich sehr, dich und dein Herzensbusiness kennenzulernen! Sobald deine Nachricht da ist, mache ich mich an deinen Sichtbarkeits-Check und melde mich persönlich bei dir.</p>
       <a class="btn" id="nochmal" href="#" target="_blank" rel="noopener">WhatsApp nicht aufgegangen? Hier öffnen</a>
     </div>
   </section>
@@ -284,34 +300,27 @@ const NUMMER='491726013500';
 
 /* ===== Die 6 Fragen ===== */
 const FRAGEN=[
- {k:'website', kurz:'Website heute', multi:true, solo:['Noch nicht','Nur Instagram & Co.'], blase:'Erzähl mal, wo stehst du?',
+ {k:'website', kurz:'Website', detail:{label:'Wie lautet deine Website?', ph:'z. B. deine-seite.de', pflicht:['Ja, habe ich'], nur:['Ja, habe ich']}, blase:'Erzähl mal, wo stehst du?',
   text:'Hast du schon eine Website?', hinweis:'',
-  opt:[['','Noch nicht',''],['','Nur Instagram & Co.',''],['','Ja, selbst gebaut',''],['','Ja, möchte ein Update','']]},
- {k:'schmerz', kurz:'Was bremst', multi:true, max:2, min:2, blase:'Jetzt mal ehrlich.',
-  text:'Was bremst dich gerade?', hinweis:'Welche zwei treffen bei dir am meisten zu?', mark:'Welche zwei',
-  opt:[['','Technik ist nicht meins',''],['','Zu wenig Zeit dafür',''],['','Passt nicht mehr zu mir',''],['','Online kaum zu finden',''],['','Weiß nicht, wo anfangen','']]},
- {k:'herz', kurz:'Herzenssache', detail:{label:'Was genau machst du?', ph:'z. B. Lash-Lifting und Brows', pflicht:['Etwas ganz anderes']}, blase:'Jetzt zu deinem Business.',
-  text:'Wofür schlägt dein Herz?', hinweis:'Wähl aus und erzähl kurz, was du machst.',
+  trenner:1, opt:[['','Ja, habe ich',''],['','Noch keine Website',''],['','Nur Instagram & Co.','']]},
+ {k:'herz', kurz:'Gefunden werden mit', detail:{label:'Deine wichtigste Leistung', ph:'z. B. Wimpernlifting', pflicht:['Beauty & Styling','Medical Beauty','Wellness & Spa','Etwas ganz anderes']}, blase:'Jetzt zu deinem Business.',
+  text:'Womit möchtest du gefunden werden?', hinweis:'Wähl deinen Bereich und schreib deine wichtigste Leistung dazu.',
   opt:[['','Beauty & Styling',''],['','Medical Beauty',''],['','Wellness & Spa',''],['','Etwas ganz anderes','Auch das passt!']]},
- {k:'gefuehl', kurz:'Wirkung', multi:true, max:2, eigen:'Passt nicht? Dein Wort', blase:'Deine Website, so persönlich wie du.',
-  text:'Wie soll deine Website wirken?', hinweis:'Wähl bis zu zwei.', mark:'bis zu zwei',
+ {k:'ort', kurz:'Ort', feld:{ph:'z. B. Rottenburg am Neckar'}, blase:'Ganz wichtig für Google.',
+  text:'Wo ist dein Business?', hinweis:'Ort oder Stadtteil, da suchen deine Kundinnen nach dir.', opt:[]},
+ {k:'weg', kurz:'Kundinnen finden mich über', multi:true, max:2, solo:['Weiß ich gar nicht'], blase:'Jetzt mal ehrlich.',
+  text:'Wie finden dich Kundinnen heute?', hinweis:'Wähl bis zu zwei.', mark:'bis zu zwei',
+  opt:[['','Empfehlung',''],['','Instagram & Co.',''],['','Google',''],['','Weiß ich gar nicht','']]},
+ {k:'gefuehl', kurz:'So möchte ich wirken', multi:true, max:2, eigen:'Passt nicht? Dein Wort', blase:'Der erste Eindruck zählt.',
+  text:'Wie sollen neue Kundinnen dich erleben?', hinweis:'Wähl bis zu zwei.', mark:'bis zu zwei',
   opt:[['','Herzlich & warm',''],
        ['','Elegant & edel',''],
        ['','Natürlich & geerdet',''],
        ['','Lebendig & kreativ',''],
        ['','Passt nicht? Dein Wort','']]},
- {k:'extras', kurz:'Wünsche', multi:true, leerOk:true, zwei:true, blase:'Kreuz an, was dir gefällt.',
-  text:'Was wünschst du dir noch?', hinweis:'Mehrere möglich.',
-  opt:[['','Online-Termine','Direkt über die Seite buchen.'],
-       ['','Google-Profil aufpolieren','Mehr als Name und Adresse.'],
-       ['','Kundenstimmen','Bewertungen auf der Seite.'],
-       ['','Logo neu oder auffrischen','Damit alles zusammenpasst.'],
-       ['','Texte übernehme ich','Kein Schreibstress für dich.'],
-       ['','Pflege danach','Jemand kümmert sich darum.'],
-       ['','Ein Quiz wie dieses','Für deine eigenen Kundinnen.']]},
- {k:'start', kurz:'Start', blase:'Noch eine Frage, dann kommt dein Steckbrief.',
-  text:"Wann geht’s los?", hinweis:'',
-  opt:[['','Sofort',''],['','In 1 bis 3 Monaten',''],['','In 3 bis 6 Monaten',''],['','Bin erst mal neugierig','']]}
+ {k:'schmerz', kurz:'Was bremst', multi:true, max:2, min:2, blase:'Letzte Frage, versprochen.',
+  text:'Was bremst dich gerade?', hinweis:'Welche zwei treffen bei dir am meisten zu?', mark:'Welche zwei',
+  opt:[['','Technik ist nicht meins',''],['','Zu wenig Zeit dafür',''],['','Passt nicht mehr zu mir',''],['','Online kaum zu finden',''],['','Weiß nicht, wo anfangen','']]}
 ];
 const antw={}; let idx=0; let verlauf=[];
 
@@ -319,7 +328,7 @@ function zeige(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   $(id).classList.add('active');
   document.body.classList.toggle('auf-start', id==='start');
-  $('vertrauen').style.display = (id==='formular') ? '' : 'none';
+  $('vertrauen').style.display = 'none';
   $('zurueck').classList.toggle('an', id==='frage'||id==='formular');
   scrollTo({top:0});
 }
@@ -335,14 +344,17 @@ function frage(i){
     if(gew) b.classList.add('gewaehlt');
     b.innerHTML=`<span class="ic">${ic}</span><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${f.multi?'<span class="haken">✓</span>':''}`;
     b.onclick=()=>waehle(f,t,b);
+    if(f.trenner===box.querySelectorAll('.kachel').length){ const tr=document.createElement('div'); tr.className='trenner'; tr.textContent='oder'; box.appendChild(tr); }
     box.appendChild(b);
   });
-  if(f.detail && antw[f.k]){ const sel=[...box.children].find(x=>x.classList.contains('gewaehlt'));
-    const d=document.createElement('div'); d.className='eigen-zeile';
+  box.classList.toggle('eins',!!(f.detail||f.trenner));
+  if(f.detail && antw[f.k] && (!f.detail.nur||f.detail.nur.includes(antw[f.k]))){ const sel=[...box.children].find(x=>x.classList.contains('gewaehlt'));
+    sel.classList.add('mit-detail'); const d=document.createElement('div'); d.className='eigen-zeile detail-box';
     d.innerHTML='<label for="detailWort" class="detail-label">'+f.detail.label+'</label><input id="detailWort" placeholder="'+f.detail.ph+'" maxlength="60">';
     sel.after(d); const inp=d.querySelector('input'); inp.value=antw[f.k+'Detail']||'';
     inp.oninput=()=>{ antw[f.k+'Detail']=inp.value; pruefeWeiter(f); }; setTimeout(()=>inp.focus(),60); }
-  $('weiterZeile').hidden=!(f.multi||f.detail);
+  $('feldZeile').hidden=!f.feld; if(f.feld){ $('feldWort').placeholder=f.feld.ph; $('feldWort').value=antw[f.k]||''; setTimeout(()=>$('feldWort').focus(),60); }
+  $('weiterZeile').hidden=!(f.multi||f.detail||f.feld);
   const mitEigen=f.eigen && (antw[f.k]||[]).includes(f.eigen);
   $('eigenZeile').hidden=!mitEigen;
   $('eigenWort').value=antw[f.k+'Eigen']||'';
@@ -351,12 +363,13 @@ function frage(i){
   zeige('frage');
 }
 function pruefeWeiter(f){
+  if(f.feld){ $('weiter').textContent='Weiter →'; $('weiter').disabled=!(antw[f.k]||'').trim(); return; }
   if(f.detail){ $('weiter').textContent='Weiter →'; const a=antw[f.k]; $('weiter').disabled=!a||(f.detail.pflicht.includes(a)&&!(antw[f.k+'Detail']||'').trim()); return; }
   const l=antw[f.k]||[]; const leerEigen=f.eigen && l.includes(f.eigen) && !(antw[f.k+'Eigen']||'').trim();
   $('weiter').disabled=(!l.length&&!f.leerOk)||leerEigen||(f.min&&l.length<f.min);
   $('weiter').textContent=(f.min&&l.length<f.min)?`Noch ${f.min-l.length} auswählen`:'Weiter →';
 }
-function anzeige(f,sep=', '){ if(f.detail){ const d=(antw[f.k+'Detail']||'').trim(); return antw[f.k]+(d?' · '+d:''); } let a=antw[f.k]; if(f.multi&&(!a||!a.length)) return 'keine'; if(!Array.isArray(a)) return a; if(f.eigen) a=a.map(x=>x===f.eigen?(antw[f.k+'Eigen']||'').trim():x); return a.join(sep); }
+function anzeige(f,sep=', '){ if(f.feld) return (antw[f.k]||'').trim(); if(f.detail){ const d=(antw[f.k+'Detail']||'').trim(); return antw[f.k]+(d?' · '+d:''); } let a=antw[f.k]; if(f.multi&&(!a||!a.length)) return 'keine'; if(!Array.isArray(a)) return a; if(f.eigen) a=a.map(x=>x===f.eigen?(antw[f.k+'Eigen']||'').trim():x); return a.join(sep); }
 function waehle(f,t,b){
   if(f.multi){
     let l=antw[f.k]||[];
@@ -368,29 +381,29 @@ function waehle(f,t,b){
     if(f.max && l.length>f.max) l=l.slice(-f.max);
     antw[f.k]=l; frage(idx); if(t===f.eigen && l.includes(t)) $('eigenWort').focus(); return;
   }
-  if(f.detail){ antw[f.k]=t; frage(idx); return; }
+  if(f.detail){ antw[f.k]=t; if(f.detail.nur && !f.detail.nur.includes(t)){ delete antw[f.k+'Detail']; b.classList.add('gewaehlt'); setTimeout(weiter,280); return; } frage(idx); return; }
   antw[f.k]=t; b.classList.add('gewaehlt');
   setTimeout(weiter,280);
 }
 function weiter(){
   verlauf.push(idx);
   if(idx<FRAGEN.length-1) frage(idx+1);
-  else { zeige('laden'); setTimeout(()=>{ steckbrief(); zeige('formular'); },2400); }
+  else { schluss(); zeige('formular'); }
 }
-function steckbrief(){
-  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let h='<h3>Dein Website-<span class="script">Steckbrief</span></h3>';
-  const reihe=[...FRAGEN.filter(f=>f.k==='herz'),...FRAGEN.filter(f=>f.k!=='herz')];
-  reihe.forEach(f=>{ h+=`<div class="sb-punkt"><span class="sb-l">${esc(f.kurz)}</span><span class="sb-a"><span>${esc(anzeige(f,' · '))}</span></span></div>`; });
-  h+='<div class="sb-gruss"><img src="simone.jpg" alt="Simone Katz"><div class="t">Schick ihn mir, ich freu mich drauf!<br><span class="n">Simone</span></div></div>';
-  $('steckbrief').innerHTML=h;
+function schluss(){
+  const mitSeite=antw.website==='Ja, habe ich';
+  const ort=(antw.ort||'').toString().trim();
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('bkSchrauben').innerHTML='<span>✓</span><div>Deine 3 wichtigsten Stellschrauben für '+(mitSeite?'Google, Website und Instagram':'Google und Instagram')+'</div>';
+  $('bkGoogle').innerHTML='<span>✓</span><div>Was dein Google-Eintrag '+(ort?'in <b class="ort">'+esc(ort)+'</b>':'in deiner Region')+' zeigt und was dort noch fehlt</div>';
+  $('bkWebsite').innerHTML='<span>✓</span><div>'+(mitSeite?'Wie deine Website auf den ersten Blick auf neue Kundinnen wirkt':'Wie viel Potenzial in deiner Region für dich steckt')+'</div>';
 }
 function nachricht(){
-  const z=[`Hallo Simone 🌸`,`hier ist mein Website-Steckbrief:`,``];
+  const z=[`Hallo Simone 🌸`,`ich möchte meinen *Sichtbarkeits-Check*:`,``];
   FRAGEN.forEach(f=>{ const a=antw[f.k]; z.push(`✦ *${f.kurz}:* ${anzeige(f)}`); });
   z.push('', `Name: ${$('fName').value.trim()}`);
-  if($('fLink').value.trim()) z.push(`Insta/Website: ${$('fLink').value.trim()}`);
-  z.push('', 'Ich bin gespannt auf deine ersten Ideen!');
+  if($('fLink').value.trim()) z.push(`Instagram: ${$('fLink').value.trim()}`);
+  z.push('', 'Ich bin gespannt!');
   return z.join('\n');
 }
 function istLaptop(){ return matchMedia('(hover: hover) and (pointer: fine)').matches && innerWidth>820; }
@@ -398,6 +411,8 @@ function istLaptop(){ return matchMedia('(hover: hover) and (pointer: fine)').ma
 /* Ereignisse */
 $('los').onclick=()=>{ verlauf=[]; frage(0); };
 $('weiter').onclick=weiter;
+$('feldWort').oninput=()=>{ antw[FRAGEN[idx].k]=$('feldWort').value; pruefeWeiter(FRAGEN[idx]); };
+$('feldWort').onkeydown=e=>{ if(e.key==='Enter' && !$('weiter').disabled) weiter(); };
 $('eigenWort').oninput=()=>{ antw[FRAGEN[idx].k+'Eigen']=$('eigenWort').value; pruefeWeiter(FRAGEN[idx]); };
 $('markeStart').onclick=()=>zeige('start');
 $('zurueck').onclick=()=>{
@@ -425,5 +440,6 @@ addEventListener('keydown',e=>{ if(e.key==='Escape') $('lpHinter').classList.rem
 
 
 </script>
+<script>(function(){function f(){var u=document.querySelector('#start .unter'),w=document.querySelector('.zwei-wege');if(!u||!w)return;var r=document.createRange();r.selectNodeContents(u);var b=r.getBoundingClientRect().width;w.style.maxWidth=Math.ceil(b)+'px';}window.addEventListener('load',f);window.addEventListener('resize',f);if(document.fonts)document.fonts.ready.then(f);})();</script>
 </body>
 </html>
