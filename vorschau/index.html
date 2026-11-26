@@ -255,11 +255,12 @@ body.auf-start .vertrauen{background:rgba(255,255,255,.12);color:inherit;border-
       <div class="blase-zeile"><img src="../simone.jpg" alt=""><div class="blase">Danke dir! Jetzt bin ich dran.</div></div>
       <h2 class="frage">Ich erstelle deinen individuellen Sichtbarkeits-<span class="script">Check</span>.</h2>
       <p class="hinweis">Klick unten, um ihn anzufordern.</p>
-      <div class="bekommst"><b>Das schaue ich mir für dich an</b>
-        <div class="bk"><span>✓</span>wie du bei Google in deiner Region gefunden wirst</div>
-        <div class="bk" id="bkWebsite"><span>✓</span>wie deine Website auf neue Kundinnen wirkt</div>
-        <div class="bk"><span>✓</span>ein kleiner Blick auf dein Instagram obendrauf</div>
-        <div class="bk"><span>✓</span>kostenfrei und ganz einfach per WhatsApp</div>
+      <div class="bekommst"><b>Das bekommst du von mir</b>
+        <div class="bk" id="bkSchrauben"><span>✓</span><div>Deine 3 wichtigsten Stellschrauben für Google, Website und Instagram</div></div>
+        <div class="bk" id="bkGoogle"><span>✓</span><div>Was dein Google-Eintrag in deiner Region zeigt und was dort noch fehlt</div></div>
+        <div class="bk" id="bkWebsite"><span>✓</span><div>Wie deine Website auf den ersten Blick auf neue Kundinnen wirkt</div></div>
+        <div class="bk"><span>✓</span><div>Wo du gerade Sichtbarkeit verschenkst</div></div>
+        <div class="bk"><span>✓</span><div>Kostenfrei, als Bild direkt auf dein Handy</div></div>
       </div>
       <form id="form" novalidate>
         <div class="feld"><label for="fName">Dein Vorname</label><input id="fName" autocomplete="given-name" required></div>
@@ -397,7 +398,11 @@ function weiter(){
 }
 function schluss(){
   const mitSeite=antw.website==='Ja, habe ich';
-  $('bkWebsite').innerHTML='<span>✓</span>'+(mitSeite?'wie deine Website auf neue Kundinnen wirkt':'wie viel Potenzial in deiner Region für dich steckt');
+  const ort=(antw.ort||'').toString().trim();
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('bkSchrauben').innerHTML='<span>✓</span><div>Deine 3 wichtigsten Stellschrauben für '+(mitSeite?'Google, Website und Instagram':'Google und Instagram')+'</div>';
+  $('bkGoogle').innerHTML='<span>✓</span><div>Was dein Google-Eintrag '+(ort?'in <b class="ort">'+esc(ort)+'</b>':'in deiner Region')+' zeigt und was dort noch fehlt</div>';
+  $('bkWebsite').innerHTML='<span>✓</span><div>'+(mitSeite?'Wie deine Website auf den ersten Blick auf neue Kundinnen wirkt':'Wie viel Potenzial in deiner Region für dich steckt')+'</div>';
 }
 function nachricht(){
   const z=[`Hallo Simone 🌸`,`ich möchte meinen *Sichtbarkeits-Check*:`,``];
