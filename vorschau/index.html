@@ -97,6 +97,27 @@ body.auf-start{background:var(--start-bg);color:var(--start-fg)}
 .weg-i.ja{color:#1E9E4A}.weg-i.nein{color:#E0201B}
 .weg-t{font-weight:500}
 @media(min-width:700px) and (max-height:680px){.zwei-wege{margin-bottom:12px;gap:5px 9px}}
+#szene{background:var(--pink);color:#fff;min-height:calc(100vh - 120px);display:none;align-items:center;justify-content:center;padding:24px 18px}
+#szene.active{display:flex}
+.sz{width:100%;max-width:460px;text-align:center}
+.sz-kopf{font-size:15px;font-weight:600;opacity:.9;margin-bottom:16px}
+.sz-such{display:flex;align-items:center;gap:10px;background:#fff;color:var(--dark);border-radius:999px;padding:14px 20px;font-size:17px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.18);text-align:left;min-height:54px}
+.sz-lupe{font-size:22px;color:var(--pink);line-height:1}
+.sz-cursor{width:2px;height:20px;background:var(--pink);animation:szBlink .8s steps(1) infinite;margin-left:-6px}
+@keyframes szBlink{50%{opacity:0}}
+.sz-erg{margin:18px 0 0;display:grid;gap:10px}
+.sz-e{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.92);border-radius:14px;padding:12px 14px;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
+.sz-e.da{opacity:1;transform:none}
+.sz-e i{flex:none;width:40px;height:40px;border-radius:10px;background:#F4C6DD}
+.sz-e div{flex:1;display:grid;gap:7px}
+.sz-e b{display:block;height:11px;border-radius:6px;background:#D9D9E3;width:70%}
+.sz-e em{display:block;height:9px;border-radius:6px;background:#E8E8EF;width:45%}
+.sz-e:nth-child(2) b{width:58%}.sz-e:nth-child(3) b{width:76%}
+.sz-frage{font-family:'Young Serif',Georgia,serif;font-size:clamp(30px,8vw,44px);margin:26px 0 8px;opacity:0;transform:scale(.8);transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sz-frage.da{opacity:1;transform:none}
+.sz-frage .script{color:var(--lime)}
+.sz-weiter{margin-top:14px;background:none;border:0;color:#fff;font:inherit;font-size:14px;text-decoration:underline;opacity:.75;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sz-e,.sz-frage{transition:none}}
 .lead{font-size:clamp(16px,4vw,19px);line-height:1.55;max-width:520px;margin:0 auto 30px}
 .foto-start{width:108px;height:108px;border-radius:50%;object-fit:cover;border:4px solid var(--start-akz);margin-bottom:18px}
 .klein{font-size:13px;opacity:.75;margin-top:16px}
@@ -250,6 +271,19 @@ body.auf-start .vertrauen{background:rgba(255,255,255,.12);color:inherit;border-
   </section>
 
   <!-- STECKBRIEF + FORMULAR -->
+  <section class="screen" id="szene">
+    <div class="sz">
+      <div class="sz-kopf">So suchen neue Kundinnen nach dir …</div>
+      <div class="sz-such"><span class="sz-lupe" aria-hidden="true">⌕</span><span id="szText"></span><span class="sz-cursor"></span></div>
+      <div class="sz-erg" id="szErg">
+        <div class="sz-e"><i></i><div><b></b><em></em></div></div>
+        <div class="sz-e"><i></i><div><b></b><em></em></div></div>
+        <div class="sz-e"><i></i><div><b></b><em></em></div></div>
+      </div>
+      <div class="sz-frage" id="szFrage">Und wo bist <span class="script">du</span>?</div>
+      <button class="sz-weiter" id="szWeiter">Weiter →</button>
+    </div>
+  </section>
   <section class="screen" id="formular">
     <div class="wrap">
       <div class="blase-zeile"><img src="../simone.jpg" alt=""><div class="blase">Danke dir! Jetzt bin ich dran.</div></div>
@@ -333,7 +367,7 @@ const antw={}; let idx=0; let verlauf=[];
 function zeige(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   $(id).classList.add('active');
-  document.body.classList.toggle('auf-start', id==='start');
+  document.body.classList.toggle('auf-start', id==='start'||id==='szene');
   $('vertrauen').style.display = 'none';
   $('zurueck').classList.toggle('an', id==='frage'||id==='formular');
   scrollTo({top:0});
@@ -391,8 +425,28 @@ function waehle(f,t,b){
   antw[f.k]=t; b.classList.add('gewaehlt');
   setTimeout(weiter,280);
 }
+let szT=[];
+function szene(weiterZu){
+  szT.forEach(clearTimeout); szT=[];
+  const ort=(antw.ort||'').trim();
+  const lst=(antw.herzDetail||'').trim() || (antw.herz&&antw.herz!=='Etwas ganz anderes'?antw.herz:'');
+  const q=(lst+' '+ort).trim();
+  $('szText').textContent=''; document.querySelectorAll('.sz-e').forEach(e=>e.classList.remove('da')); $('szFrage').classList.remove('da');
+  zeige('szene');
+  let fertig=false; const ende=()=>{ if(fertig) return; fertig=true; szT.forEach(clearTimeout); szT=[]; weiterZu(); };
+  $('szWeiter').onclick=ende;
+  const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ruhig){ $('szText').textContent=q; document.querySelectorAll('.sz-e').forEach(e=>e.classList.add('da')); $('szFrage').classList.add('da'); szT.push(setTimeout(ende,3000)); return; }
+  let t=350;
+  [...q].forEach((c,i)=>{ szT.push(setTimeout(()=>{ $('szText').textContent=q.slice(0,i+1); }, t)); t+=55; });
+  t+=350;
+  document.querySelectorAll('.sz-e').forEach(e=>{ szT.push(setTimeout(()=>e.classList.add('da'),t)); t+=260; });
+  t+=250; szT.push(setTimeout(()=>$('szFrage').classList.add('da'),t));
+  t+=2200; szT.push(setTimeout(ende,t));
+}
 function weiter(){
   verlauf.push(idx);
+  if(FRAGEN[idx].k==='ort'){ const n=idx+1; szene(()=>frage(n)); return; }
   if(idx<FRAGEN.length-1) frage(idx+1);
   else { schluss(); zeige('formular'); }
 }
